@@ -1,0 +1,86 @@
+
+.watchlist-page {
+    min-height: 100vh;
+    padding: 35px 5%;
+    background: #0d0b14;
+    color: #fff;
+    box-sizing: border-box;
+}
+
+.watchlist-page h1 {
+    font-size: 30px;
+    margin: 0 0 30px;
+    font-weight: 700;
+}
+
+.watchlist-page .movie-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.watchlist-page .movie-card {
+    min-width: 0;
+    background: #1b1726;
+    border: 1px solid #30283e;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.watchlist-page .movie-card:hover {
+    transform: translateY(-5px);
+    border-color: #9b4de0;
+}
+
+.watchlist-page .movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.watchlist-page .movie-card h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 15px 14px;
+    color: #fff;
+    flex-grow: 1;
+}
+
+.watchlist-page .movie-card button {
+    display: block;
+    width: calc(100% - 28px);
+    margin: 0 14px 15px;
+    padding: 10px;
+    background: #8b35d5;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.watchlist-page .movie-card button:hover {
+    background: #a64bea;
+}
+
+@media (max-width: 900px) {
+    .watchlist-page .movie-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .watchlist-page .movie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .watchlist-page .movie-card img {
+        height: 220px;
+    }
+}

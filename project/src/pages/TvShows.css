@@ -1,0 +1,54 @@
+
+.tv-page {
+    min-height: 100vh;
+    padding: 30px;
+    color: white;
+}
+
+.tv-page h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.tv-subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+.tv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 24px;
+}
+
+.tv-card {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.tv-card:hover {
+    transform: scale(1.05);
+}
+
+.tv-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.tv-card h3 {
+    font-size: 16px;
+    margin: 10px 0 5px;
+}
+
+.tv-card p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.tv-message {
+    color: #c7a5ef;
+    padding: 30px;
+}

@@ -1,0 +1,461 @@
+
+.mood-page {
+    min-height: 100vh;
+    padding: 35px 25px;
+    color: white;
+    background:
+        radial-gradient(ellipse at 80% 10%, #28143f 0%, transparent 40%),
+        linear-gradient(135deg, #080710, #100b1b 55%, #090711);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.mood-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 2fr);
+    gap: 35px;
+    max-width: 1500px;
+    margin: auto;
+    align-items: start;
+}
+
+/* LEFT CINEMA DECORATION */
+
+.cinema-decoration {
+   display: none;
+  
+}
+
+.cinema-decoration img {
+    width: 100%;
+    max-width: 330px;
+    height: 420px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.55));
+}
+
+.cinema-caption {
+    max-width: 280px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.cinema-caption span {
+    color: #c18aff;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.cinema-caption h2 {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.cinema-caption p {
+    color: #aaa1b7;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.mood-main {
+    min-width: 0;
+}
+
+.mood-header {
+    margin: 15px 0 35px;
+}
+
+.mood-eyebrow {
+    color: #c18aff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.mood-header h1 {
+    color: whitesmoke;
+    font-size: clamp(30px, 3.5vw, 46px);
+    margin: 14px 0 10px;
+    font-weight: 800;
+}
+
+.mood-header h1 span {
+    color: #c18aff;
+}
+
+.mood-header p {
+    color: #aaa3b4;
+    font-size: 15px;
+}
+
+/* MOOD CARDS */
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mood-card {
+    position: relative;
+    min-height: 205px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    text-align: left;
+    color: white;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.mood-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.08),
+        rgba(0, 0, 0, 0.25) 35%,
+        rgba(0, 0, 0, 0.88)
+    );
+    transition: background 0.3s ease;
+}
+
+.mood-card:hover {
+    transform: translateY(-6px);
+    border-color: #b36aff;
+    box-shadow: 0 12px 30px rgba(139, 55, 220, 0.25);
+}
+
+.mood-card.selected {
+    border-color: #c18aff;
+    box-shadow: 0 0 22px rgba(169, 91, 255, 0.55);
+    transform: translateY(-4px);
+}
+
+.mood-emoji,
+.mood-card-content,
+.mood-select-indicator {
+    position: relative;
+    z-index: 1;
+}
+
+.mood-emoji {
+    font-size: 26px;
+}
+
+.mood-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mood-name {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.mood-description {
+    color: #e1dce8;
+    font-size: 12px;
+}
+
+.mood-select-indicator {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-size: 15px;
+}
+
+.mood-card.selected .mood-select-indicator {
+    background: #923fe0;
+    border-color: #d7b4ff;
+}
+
+/* BUTTONS */
+
+.mood-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+}
+
+.find-movies-btn {
+    padding: 14px 27px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #8735cf, #bd69ed);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.find-movies-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(160, 74, 225, 0.35);
+}
+
+.find-movies-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.change-mood-btn {
+    padding: 13px 20px;
+    background: transparent;
+    border: 1px solid #76518f;
+    color: #d9c1ed;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.change-mood-btn:hover {
+    background: #281639;
+}
+
+/* MESSAGES */
+
+.mood-message {
+    color: #d0a4ff;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.mood-error {
+    color: #ff9292;
+}
+
+/* RESULTS */
+
+.mood-results {
+    margin-top: 55px;
+}
+
+.mood-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.mood-results-heading h2 {
+    font-size: 27px;
+    margin-top: 10px;
+}
+
+.mood-result-count {
+    color: #c9b6dc;
+    font-size: 13px;
+}
+
+.mood-poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 22px;
+}
+
+.mood-poster-card {
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.mood-poster-card:hover {
+    transform: translateY(-6px);
+}
+
+.mood-poster-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #21182b;
+}
+
+.mood-poster-card h3 {
+    font-size: 14px;
+    margin: 10px 0 6px;
+}
+
+.mood-poster-card p {
+    color: #aaa1b7;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .mood-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cinema-decoration img {
+        height: 320px;
+    }
+}
+
+@media (max-width: 650px) {
+    .mood-page {
+        padding: 20px 12px;
+    }
+
+    .mood-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .cinema-decoration {
+       display:none;
+    }
+
+    .cinema-decoration img {
+        height: 220px;
+    }
+
+    .cinema-caption h2 {
+        font-size: 20px;
+    }
+
+    .mood-header {
+        margin: 20px 0 25px;
+    }
+
+    .mood-header h1 {
+        font-size: 30px;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mood-card {
+        min-height: 165px;
+        padding: 12px;
+    }
+
+    .mood-name {
+        font-size: 17px;
+    }
+
+    .mood-description {
+        font-size: 11px;
+    }
+
+    .mood-actions {
+        flex-wrap: wrap;
+    }
+
+    .mood-poster-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Use the complete available width */
+.mood-layout {
+  display: block;
+  width: 100%;
+}
+
+.mood-main {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 30px;
+}
+
+/* Let movie cards fill the available space */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(180px, 1fr)
+  );
+  gap: 25px;
+  width: 100%;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.language-selection {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.language-selection h2 {
+    margin-bottom: 8px;
+}
+
+.language-selection p {
+    margin-bottom: 18px;
+    color: #aaa;
+}
+
+.language-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.language-btn {
+    padding: 12px 24px;
+    border: 1px solid #555;
+    border-radius: 25px;
+    background: #17131f;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.language-btn:hover,
+.language-btn.selected {
+    background: #8b35d6;
+    border-color: #a855f7;
+    color: white;
+}
+
+.language-btn.selected {
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+
+

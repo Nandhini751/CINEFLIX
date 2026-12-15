@@ -1,0 +1,441 @@
+
+.available-time-page {
+  min-height: 100vh;
+  padding: 45px 40px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, #30204d 0%, transparent 45%),
+    #090810;
+}
+
+/* PAGE HEADING */
+.time-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.time-heading h1 {
+  color: #fff;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.time-heading p {
+  color: #b9b2c8;
+  font-size: 16px;
+}
+
+/* SELECTION PANEL */
+.time-controls {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px 40px;
+  border: 1px solid rgba(166, 110, 255, 0.2);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1c1729, #14101f);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+}
+
+.time-controls h2 {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* TIME AND CONTENT BUTTONS */
+.time-options,
+.content-options {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.time-options button,
+.content-options button {
+  background: #292139;
+  color: #e8e1f2;
+  border: 1px solid #49385f;
+  padding: 15px 25px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.time-options button:hover,
+.content-options button:hover {
+  border-color: #a477ff;
+  background: #3a2b52;
+  transform: translateY(-3px);
+}
+
+.time-options button span {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.time-options button.selected,
+.content-options button.selected {
+  background: linear-gradient(135deg, #a16aff, #7739db);
+  border-color: #b48aff;
+  color: white;
+  box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* FIND BUTTON */
+.find-button {
+  display: block;
+  margin: 5px auto 0;
+  background: linear-gradient(135deg, #a16aff, #7739db);
+  color: white;
+  border: none;
+  padding: 16px 35px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.find-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+.find-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RESULTS */
+.time-results {
+  max-width: 1250px;
+  margin: 55px auto 0;
+}
+
+.time-results h2 {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 35px 0 22px;
+}
+
+/* MOVIE GRID */
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 25px;
+}
+
+/* MOVIE CARD */
+.time-card {
+  background: #171321;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.time-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #9661ed;
+  box-shadow: 0 12px 30px rgba(115, 57, 219, 0.2);
+}
+
+.time-card img {
+  width: 100%;
+  height: 285px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.time-card:hover img {
+  transform: scale(1.04);
+}
+
+.time-card-info {
+  padding: 15px;
+}
+
+.time-card-info h3 {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.time-card-info p {
+  color: #bdb5ca;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.time-empty {
+  color: #aaa;
+  margin: 18px 0;
+  font-size: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .available-time-page {
+    padding: 30px 18px;
+  }
+
+  .time-heading h1 {
+    font-size: 29px;
+  }
+
+  .time-controls {
+    padding: 25px 20px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .time-card img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 450px) {
+  .time-options button,
+  .content-options button {
+    padding: 12px 16px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .time-card img {
+    height: 180px;
+  }
+}
+
+/* ===== CINIFLIX PREMIUM STYLE ===== */
+
+/* Stylish heading */
+.time-heading h1 {
+  background: linear-gradient(90deg, #ffffff, #c7a4ff, #914dff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 25px rgba(150, 90, 255, 0.15);
+}
+
+.time-heading p {
+  letter-spacing: 0.5px;
+}
+
+/* Decorative heading underline */
+.time-heading h1::after {
+  content: "";
+  display: block;
+  width: 75px;
+  height: 4px;
+  margin: 13px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7739db, #c49aff);
+  box-shadow: 0 0 15px #914dff;
+}
+
+/* Glass-style selection panel */
+.time-controls {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(177, 130, 255, 0.25);
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(139, 92, 246, 0.08);
+}
+
+/* Soft violet glow inside panel */
+.time-controls::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: -120px;
+  right: -70px;
+  background: #914dff;
+  filter: blur(100px);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* Keep panel content above glow */
+.time-controls > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stylish section headings */
+.time-controls h2,
+.time-results h2 {
+  letter-spacing: 0.4px;
+}
+
+.time-results h2 {
+  border-left: 4px solid #a16aff;
+  padding-left: 14px;
+  text-shadow: 0 0 15px rgba(161, 106, 255, 0.2);
+}
+
+/* Button glow */
+.time-options button.selected,
+.content-options button.selected {
+  box-shadow:
+    0 0 12px rgba(161, 106, 255, 0.35),
+    0 5px 20px rgba(139, 92, 246, 0.25);
+}
+
+/* Cinematic movie cards */
+.time-card {
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.time-card img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.time-card:hover img {
+  transform: scale(1.07);
+  filter: brightness(1.12);
+}
+
+.time-card-info {
+  background: linear-gradient(180deg, #1b1628, #100d18);
+}
+
+.time-card-info h3 {
+  transition: color 0.3s ease;
+}
+
+.time-card:hover .time-card-info h3 {
+  color: #c5a1ff;
+}
+
+/* Smooth appearance */
+.time-card {
+  animation: cardAppear 0.6s ease both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== PREMIUM OUTER BOX DESIGN ===== */
+
+.time-controls {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(135deg, #21182f, #15101f) padding-box,
+    linear-gradient(
+      120deg,
+      #a16aff,
+      #382052,
+      #d0a8ff,
+      #542a91,
+      #a16aff
+    ) border-box;
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(145, 77, 255, 0.13),
+    inset 0 0 25px rgba(145, 77, 255, 0.06);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Glowing top accent */
+.time-controls::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c49aff,
+    #fff,
+    #914dff,
+    transparent
+  );
+  box-shadow: 0 0 15px #a16aff;
+  pointer-events: none;
+}
+
+/* Subtle hover effect */
+.time-controls:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(145, 77, 255, 0.2),
+    inset 0 0 30px rgba(145, 77, 255, 0.08);
+}
+
+
+.language-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px 0 25px;
+}
+
+.language-options button {
+    padding: 12px 25px;
+    border: 1px solid #51465e;
+    border-radius: 25px;
+    background: #17131f;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.language-options button:hover {
+    border-color: #a855f7;
+    transform: translateY(-3px);
+}
+
+.language-options button.selected {
+    background: linear-gradient(135deg, #8b35d6, #a855f7);
+    border-color: #c084fc;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.anime-note {
+    color: #aaa;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 15px;
+}

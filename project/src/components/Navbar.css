@@ -1,0 +1,50 @@
+
+.navbar {
+  height: 80px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d0c16;
+}
+
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.logo span {
+  color: #a855f7;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #c5c1d0;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #c084fc;
+}
+
+.login-btn {
+  background: #9333ea;
+  color: white;
+  border: none;
+  padding: 11px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #7e22ce;
+}

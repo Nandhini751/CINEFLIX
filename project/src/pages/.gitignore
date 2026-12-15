@@ -1,0 +1,7 @@
+node_modules/
+project/node_modules/
+dist/
+project/dist/
+target/
+.env
+.env.*

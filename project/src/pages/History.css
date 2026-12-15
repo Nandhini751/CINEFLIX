@@ -1,0 +1,81 @@
+
+.history-page {
+    min-height: 100vh;
+    padding: 100px 5% 40px;
+    background: #090812;
+    color: white;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.history-header h3 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #c9a7ff,
+        #8b5cf6
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.35));
+}
+.history-header button {
+    padding: 10px 18px;
+    background: #7950d8;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 25px;
+}
+
+.history-card {
+    cursor: pointer;
+    transition: transform 0.3s;
+    min-width: 0;
+}
+
+.history-card:hover {
+    transform: scale(1.04);
+}
+
+.history-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.history-card h3 {
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.history-card p {
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.empty-history {
+    color: #aaa;
+    margin-top: 40px;
+}

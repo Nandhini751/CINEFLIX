@@ -1,0 +1,146 @@
+
+.where-to-watch {
+    margin: 40px 0;
+    padding: 28px;
+    background: rgba(15, 15, 30, 0.95);
+    border: 1px solid rgba(150, 100, 255, 0.25);
+    border-radius: 16px;
+    color: white;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.where-to-watch h2 {
+    color: #c4a3ff;
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.provider-subtitle {
+    color: #aaa;
+    margin: 0 0 25px;
+}
+
+/* Responsive provider layout */
+.provider-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(140px, 155px)
+    );
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.provider-card {
+    min-height: 145px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #242438;
+    border: 1px solid #39334f;
+    border-radius: 13px;
+    text-decoration: none;
+    color: white;
+    transition: transform 0.25s ease, border-color 0.25s ease,
+        background 0.25s ease;
+    min-width: 0;
+}
+
+.provider-card:hover {
+    transform: translateY(-5px);
+    border-color: #a47aff;
+    background: #30254b;
+}
+
+
+
+
+.provider-name {
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.provider-disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.provider-disabled:hover {
+    transform: none;
+    border-color: #39334f;
+    background: #242438;
+}
+
+.all-options-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #c4a3ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.all-options-link:hover {
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .where-to-watch {
+        padding: 18px;
+    }
+
+    .where-to-watch h2 {
+        font-size: 22px;
+    }
+
+    .provider-grid {
+        grid-template-columns: repeat(
+            auto-fill,
+            minmax(115px, 1fr)
+        );
+        gap: 12px;
+    }
+
+    .provider-card {
+        min-height: 130px;
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .provider-card {
+        transition: none;
+    }
+}
+.provider-logo-box {
+    width: 140px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+.provider-logo-box img {
+    width: 140px;
+    height: 75px;
+    object-fit: contain;
+}
+.provider-logo-fallback {
+    display: none;
+    width: 100%;
+    height: 70px;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}

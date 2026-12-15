@@ -1,0 +1,282 @@
+
+/* ==============================
+   DETAILS PAGE
+================================ */
+
+.details-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  background-color: #090812;
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  color: #ffffff;
+}
+
+/* Continuous dark overlay across the entire page */
+
+.details-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 15, 0.60) 0%,
+    rgba(5, 5, 15, 0.78) 45%,
+    rgba(5, 5, 15, 0.92) 100%
+  );
+}
+
+/* ==============================
+   DETAILS OVERLAY
+================================ */
+
+.details-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 30px 5%;
+  background: transparent;
+}
+
+/* ==============================
+   BACK BUTTON
+================================ */
+
+.back-button {
+  padding: 10px 22px;
+  margin-bottom: 30px;
+
+  background: rgba(35, 28, 55, 0.85);
+  color: #ffffff;
+
+  border: 1px solid rgba(180, 140, 255, 0.4);
+  border-radius: 8px;
+
+  font-size: 15px;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  background: #7950d8;
+  transform: translateX(-4px);
+}
+
+/* ==============================
+   DETAILS CONTENT
+================================ */
+
+.details-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 45px;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto 0;
+}
+
+/* ==============================
+   MOVIE POSTER
+================================ */
+
+.details-poster {
+  width: 280px;
+  min-width: 280px;
+  height: 420px;
+
+  object-fit: cover;
+  border-radius: 14px;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(180, 140, 255, 0.25);
+}
+
+/* ==============================
+   MOVIE INFORMATION
+================================ */
+
+.details-info {
+  flex: 1;
+  color: #ffffff;
+  padding-top: 10px;
+}
+
+.details-info h1 {
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.details-meta {
+  color: #d0c5e8;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.details-info h3 {
+  color: #c4a3ff;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.details-overview {
+  color: #e0dce9;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  max-width: 750px;
+}
+
+.details-info p {
+  color: #e0dce9;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.details-info strong {
+  color: #c4a3ff;
+}
+
+/* ==============================
+   WHERE TO WATCH
+================================ */
+
+.details-page .where-to-watch {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  margin: 25px 0 0;
+  padding: 30px 5% 45px;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+  .details-overlay {
+    padding: 20px 5%;
+  }
+
+  .details-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .details-poster {
+    width: 220px;
+    min-width: 220px;
+    height: 330px;
+  }
+
+  .details-info {
+    width: 100%;
+  }
+
+  .details-info h1 {
+    font-size: 28px;
+  }
+
+  .details-overview {
+    font-size: 14px;
+  }
+
+  .details-page .where-to-watch {
+    padding: 25px 5%;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .details-poster {
+    width: 190px;
+    min-width: 190px;
+    height: 285px;
+  }
+
+  .details-info h1 {
+    font-size: 24px;
+  }
+
+  .back-button {
+    margin-bottom: 20px;
+  }
+}
+
+/* ==============================
+   FIX TEXT OVERFLOW
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+.details-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.details-overlay {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.details-content {
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+}
+
+.details-info {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.details-info h1,
+.details-info h3,
+.details-info p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+}
+
+.details-overview {
+  width: 100%;
+  max-width: 750px;
+  line-height: 1.8;
+  white-space: normal;
+}
+
+/* Prevent provider section from causing horizontal overflow */
+
+.where-to-watch {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.provider-marquee {
+  max-width: 100%;
+}
