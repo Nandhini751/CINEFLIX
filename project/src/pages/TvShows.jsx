@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./TVShows.css";
+import "./TvShows.css";
 
 function TVShows() {
     const [shows, setShows] = useState([]);
